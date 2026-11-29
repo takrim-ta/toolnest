@@ -119,7 +119,14 @@ const views={
 words:`<h2>Word Counter</h2><p class="hint">Type or paste your text below.</p><textarea id="wordsText" placeholder="Start typing..."></textarea><div class="result" id="wordsResult">Words: 0 · Characters: 0 · Reading time: 0 min</div>`,
 age:`<h2>Age Calculator</h2><p class="hint">Choose your date of birth.</p><label>Date of birth</label><input type="date" id="dob"><button id="ageBtn">Calculate age</button><div id="ageResult"></div>`,
 unit:`<h2>Unit Converter</h2><p class="hint">Convert common measurements.</p><div class="row"><div><label>Value</label><input type="number" id="unitValue" value="1"></div><div><label>Category</label><select id="unitType"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option></select></div></div><div class="row"><div><label>From</label><select id="unitFrom"></select></div><div><label>To</label><select id="unitTo"></select></div></div><button id="convertBtn">Convert</button><div id="unitResult"></div>`,
-image:`<h2>Image Compressor</h2><p class="hint">Select an image. Compression happens in your browser.</p><label>Choose image</label><input type="file" id="imgFile" accept="image/*"><label>Output quality</label><input type="range" id="quality" min=".2" max=".95" step=".05" value=".75"><button id="compressBtn">Compress image</button><div id="imgResult"></div>`,
+image:`<h2>Image Compressor</h2>
+<p class="hint">Select an image. Compression happens in your browser.</p>
+<label>Choose image</label>
+<input type="file" id="imgFile" accept="image/*">
+<label>Output quality</label>
+<input type="range" id="quality" min=".2" max=".95" step=".05" value=".75">
+<button id="compressBtn">Compress image</button>
+<div id="imgResult"></div>`,
 resizer:`<h2>Image Resizer</h2><p class="hint">Choose an image, set its new dimensions, then download it. Processing happens in your browser.</p>
 <label>Choose image</label><input type="file" id="resizeFile" accept="image/*"><div id="resizeOriginal" class="small">No image selected yet.</div>
 <div class="row"><div><label>Width (pixels)</label><input type="number" id="resizeWidth" min="1" max="12000" placeholder="Width"></div><div><label>Height (pixels)</label><input type="number" id="resizeHeight" min="1" max="12000" placeholder="Height"></div></div>
