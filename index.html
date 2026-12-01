@@ -187,7 +187,14 @@ document.getElementById('imgResult').innerHTML='';
 let compressedImageBlob=null;document.getElementById('compressBtn').onclick=()=>{const f=document.getElementById('imgFile').files[0];if(!f){alert('Please choose an image first.');return;}const result=document.getElementById('imgResult');result.textContent='Compressing image...';const reader=new FileReader();reader.onerror=()=>{result.textContent='Could not read this image. Please choose another file.';};reader.onload=e=>{const im=new Image();im.onerror=()=>{result.textContent='This image could not be opened. Please try another image.';};im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const ctx=c.getContext('2d');if(!ctx){result.textContent='Your browser could not process this image.';return;}ctx.drawImage(im,0,0);c.toBlob(blob=>{if(!blob){result.textContent='Image compression failed. Please try another image.';return;}compressedImageBlob=blob;const kb=n=>(n/1024).toFixed(1);result.innerHTML=`<div class="result">Original: ${kb(f.size)} KB · Compressed: ${kb(blob.size)} KB</div><p><button type="button" id="imgDownloadBtn">Download compressed image</button></p>`;document.getElementById('imgDownloadBtn').onclick=()=>{if(compressedImageBlob)downloadBlob(compressedImageBlob,'toolnest-compressed.jpg');};},'image/jpeg',Number(document.getElementById('quality').value));};im.src=e.target.result;};reader.readAsDataURL(f);};}
 if(name==='resizer'){
  const fileInput=document.getElementById('resizeFile'),w=document.getElementById('resizeWidth'),h=document.getElementById('resizeHeight'),lock=document.getElementById('resizeLock'),format=document.getElementById('resizeFormat'),quality=document.getElementById('resizeQuality'),qualityLabel=document.getElementById('resizeQualityLabel'),info=document.getElementById('resizeOriginal'),result=document.getElementById('resizeResult');
- let originalImage=null,ratio=1,originalName='image';
+ let originalImage=null,ratio=1,originalName='image';const preset=document.getElementById('resizePreset');
+preset.onchange=()=>{
+ if(!preset.value)return;
+ const [pw,ph]=preset.value.split('x').map(Number);
+ w.value=pw;
+ h.value=ph;
+ lock.checked=false;
+};
  quality.oninput=()=>qualityLabel.textContent=Math.round(Number(quality.value)*100)+'%';
  fileInput.onchange=()=>{const f=fileInput.files[0];if(!f)return;if(!f.type.startsWith('image/')){info.textContent='Please choose a valid image file.';return;}const reader=new FileReader();reader.onerror=()=>info.textContent='Could not read this image.';reader.onload=e=>{const im=new Image();im.onerror=()=>info.textContent='This image could not be opened.';im.onload=()=>{originalImage=im;ratio=im.naturalWidth/im.naturalHeight;w.value=im.naturalWidth;h.value=im.naturalHeight;originalName=(f.name.replace(/\.[^.]+$/,'')||'image');info.textContent=`Original size: ${im.naturalWidth} × ${im.naturalHeight} pixels · ${(f.size/1024).toFixed(1)} KB`;result.innerHTML='';};im.src=e.target.result;};reader.readAsDataURL(f);};
  w.oninput=()=>{if(lock.checked&&originalImage&&w.value){h.value=Math.max(1,Math.round(Number(w.value)/ratio));}};
