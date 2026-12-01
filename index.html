@@ -129,7 +129,13 @@ image:`<h2>Image Compressor</h2>
 <button id="compressBtn">Compress image</button>
 <div id="imgResult"></div>`,
 resizer:`<h2>Image Resizer</h2><p class="hint">Choose an image, set its new dimensions, then download it. Processing happens in your browser.</p>
-<label>Choose image</label><input type="file" id="resizeFile" accept="image/*"><div id="resizeOriginal" class="small">No image selected yet.</div>
+<label>Choose image</label><input type="file" id="resizeFile" accept="image/*"<label>Choose size</label>
+<select id="resizePreset">
+<option value="">Custom Size</option>
+<option value="413x531">Passport Photo (35×45 mm)</option>
+<option value="600x600">Square Photo (2×2 inch)</option>
+<option value="1050x1500">3R Photo</option>
+</select>><div id="resizeOriginal" class="small">No image selected yet.</div>
 <div class="row"><div><label>Width (pixels)</label><input type="number" id="resizeWidth" min="1" max="12000" placeholder="Width"></div><div><label>Height (pixels)</label><input type="number" id="resizeHeight" min="1" max="12000" placeholder="Height"></div></div>
 <label><input type="checkbox" id="resizeLock" checked style="width:auto;margin-right:8px">Keep aspect ratio</label>
 <div class="row"><div><label>Image format</label><select id="resizeFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div><div><label>Quality (JPG/WebP)</label><input type="range" id="resizeQuality" min=".2" max="1" step=".05" value=".9"><div class="small" id="resizeQualityLabel">90%</div></div></div>
